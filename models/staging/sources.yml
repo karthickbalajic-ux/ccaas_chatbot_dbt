@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: chatbot_raw
+    database: chatbot_log
+    schema: chatbot
+    tables:
+      - name: raw_chatbot_logs
+        description: "Raw chatbot JSON logs ingested from S3 via Snowpipe"
+        columns:
+          - name: payload
+            description: "Variant column containing raw session and messages JSON"
+          - name: file_name
+            description: "S3 file name path"
+          - name: load_at
+            description: "Batch load timestamp"
